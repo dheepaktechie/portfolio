@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dheepak B - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --dark: #1e293b;
+            --light: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--dark);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .background {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .background::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 100px 20px 60px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 4.5em;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero .description {
+            font-size: 1.2em;
+            line-height: 1.6;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Main Content */
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3em;
+            margin-bottom: 60px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff, #f0abfc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-left-color: var(--accent);
+        }
+
+        .skill-card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+        }
+
+        .project-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-card h3 {
+            color: var(--primary);
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .project-icon {
+            font-size: 1.2em;
+        }
+
+        .project-card p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        /* Experience Card */
+        .experience-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .experience-card h3 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .experience-date {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .experience-card p {
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        /* Achievements Grid */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .achievement-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transition: transform 0.5s ease;
+        }
+
+        .achievement-card:hover::before {
+            transform: scale(1.2);
+        }
+
+        .achievement-card:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .achievement-card h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .achievement-card p {
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 80px 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-section h2 {
+            color: var(--primary);
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .contact-section p {
+            color: #555;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+
+        .contact-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.3em;
+            }
+
+            .section-title {
+                font-size: 2.2em;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+
+    <nav>
+        <div class="container">
+            <div class="logo">DHEEPAK B</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>DHEEPAK B</h1>
+            <p class="subtitle">Electronics & Communication Engineering Student</p>
+            <p class="description">
+                Hardware Design Enthusiast | SystemVerilog Developer | Problem Solver with 150+ DSA Solutions
+            </p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="content">
+        <section class="section" id="about">
+            <h2 class="section-title">About Me</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">150+</span>
+                    <p class="stat-label">Problems Solved<br>GFG & LeetCode</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">7.68</span>
+                    <p class="stat-label">CGPA<br>Sri Sairam Engg College</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">3+</span>
+                    <p class="stat-label">Major Projects<br>FPGA, IoT & Software</p>
+                </div>
+            </div>
+
+            <div style="background: rgba(255, 255, 255, 0.95); padding: 50px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);">
+                <p style="font-size: 1.2em; color: #555; line-height: 1.8; text-align: center;">
+                    I am an Electronics and Communication Engineering student at Sri Sairam Engineering College with a strong foundation in digital design, programming, and web technologies. With expertise in SystemVerilog for hardware design and verification, combined with proficiency in Data Structures and Algorithms, I bring a unique blend of hardware and software skills to every project.
+                </p>
+            </div>
+        </section>
+
+        <section class="section" id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>⚡ Hardware Design</h3>
+                    <div class="skill-tags">
+                        <span class="tag">SystemVerilog</span>
+                        <span class="tag">FPGA</span>
+                        <span class="tag">Digital Design</span>
+                        <span class="tag">FSM Design</span>
+                        <span class="tag">Verification</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>💻 Programming</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Java (OOP)</span>
+                        <span class="tag">DSA</span>
+                        <span class="tag">Problem Solving</span>
+                        <span class="tag">Dart</span>
+                        <span class="tag">Algorithms</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>🗄️ Database</h3>
+                    <div class="skill-tags">
+                        <span class="tag">SQL</span>
+                        <span class="tag">DBMS</span>
+                        <span class="tag">Query Optimization</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>🌐 Web & App Dev</h3>
+                    <div class="skill-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Flutter</span>
+                        <span class="tag">Responsive Design</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="projects">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3><span class="project-icon">🚦</span> FPGA-Based Traffic Light Controller</h3>
+                    <p>Designed and simulated a sophisticated traffic light controller with pedestrian crossing functionality using SystemVerilog and Finite State Machine (FSM) design principles. Successfully verified through comprehensive testbenches and implemented on an FPGA development board for real-time operation, demonstrating proficiency in hardware design and verification.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3><span class="project-icon">🐄</span> Intelligent Health Monitoring Tool for Livestock</h3>
+                    <p>Developed an innovative health monitoring solution for livestock that tracks vital signs including temperature, heart rate, and activity using wearable sensors. The system leverages machine learning algorithms to analyze collected data and detect early signs of diseases, providing real-time alerts to farmers and veterinarians to enable proactive healthcare management.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3><span class="project-icon">🅿️</span> Smart Parking System</h3>
+                    <p>Built a comprehensive parking management application utilizing Java (Object-Oriented Programming) for robust backend logic and SQL for efficient database storage. Implemented advanced features including nearest-slot allocation algorithm, automated entry/exit logging, and intelligent fee calculation system to significantly improve parking efficiency and user experience.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Work Experience</h2>
+            <div class="experience-card">
+                <h3>Daimler India Commercial Vehicles (DICV)</h3>
+                <p class="experience-date">📅 March 2025 | In-Plant Training</p>
+                <p>Completed an intensive 15-day in-plant training program where I gained hands-on experience with industrial operations. Developed a Plant Tool Requirement application using Microsoft Power Apps (Microsoft 365) to streamline operational workflows and improve efficiency in tool management processes.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Achievements & Leadership</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <h4>🏆 Winner - Innovathon</h4>
+                    <p>SDG 15: Life on Land</p>
+                </div>
+                <div class="achievement-card">
+                    <h4>🥈 2nd Place - Project Presentation</h4>
+                    <p>Rajalakshmi Engineering College</p>
+                </div>
+                <div class="achievement-card">
+                    <h4>👔 Secretary - EMC Society</h4>
+                    <p>IEEE Student Chapter</p>
+                </div>
+                <div class="achievement-card">
+                    <h4>🔒 Magic Member</h4>
+                    <p>Cyber Security Club</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="contact">
+            <div class="contact-section">
+                <h2>Let's Connect!</h2>
+                <p>I'm always open to discussing new projects, creative ideas,<br>or opportunities to be part of your vision.</p>
+                <div class="contact-grid">
+                    <a href="mailto:dheepak1211@gmail.com" class="contact-btn">
+                        📧 Email Me
+                    </a>
+                    <a href="https://linkedin.com/in/dheepak-b" target="_blank" class="contact-btn">
+                        💼 LinkedIn
+                    </a>
+                    <a href="tel:6369021321" class="contact-btn">
+                        📱 Call Me
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p style="font-size: 1.1em; margin-bottom: 10px;">&copy; 2025 Dheepak B. All Rights Reserved.</p>
+        <p style="opacity: 0.8;">Chennai, Tamil Nadu | Electronics & Communication Engineering</p>
+    </footer>
+</body>
+</html>
